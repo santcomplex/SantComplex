@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/db';
+import { getEnquiries, createEnquiry } from '@/lib/data';
 
 export async function GET() {
   try {
-    const enquiries = await db.orm.public.Enquiry.orderBy((e) => e.createdAt.desc()).all();
+    const enquiries = await getEnquiries();
     return NextResponse.json(enquiries);
   } catch {
     return NextResponse.json({ error: 'Failed to fetch enquiries' }, { status: 500 });
@@ -13,12 +13,14 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
-    const enquiry = await db.orm.public.Enquiry.create({
+    if (!data.name || !data.message) {
+      return NextResponse.json({ error: 'Name and message are required' }, { status: 400 });
+    }
+    const enquiry = await createEnquiry({
       name: data.name,
       email: data.email || null,
       phone: data.phone || null,
       message: data.message,
-      status: 'NEW',
     });
     return NextResponse.json(enquiry, { status: 201 });
   } catch {

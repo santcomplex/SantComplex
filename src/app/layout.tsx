@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ConditionalPublicUI } from '@/components/ConditionalPublicUI';
 import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
@@ -18,14 +17,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <ConditionalPublicUI>
-          {/* Navbar */}
-          <Navbar />
-        </ConditionalPublicUI>
+        {/* Navbar */}
+        <Navbar />
 
         {children}
 
-        <ConditionalPublicUI>
         {/* Footer */}
         <footer className="footer">
           <div className="container">
@@ -50,14 +46,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ul>
                   <li><Link href="/location">Location & Directions</Link></li>
                   <li><Link href="/contact">Contact Us</Link></li>
-                  <li><Link href="/admin">Admin Panel</Link></li>
                 </ul>
               </div>
               <div>
                 <h4>Contact</h4>
                 <ul>
                   <li><a href="tel:+919814064001">+91 98140-64001</a></li>
-                  <li><a href="https://wa.me/919814064001" target="_blank">WhatsApp</a></li>
+                  <li><a href="https://wa.me/919814064001" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                   <li><a href="mailto:santstore@gmail.com">santstore@gmail.com</a></li>
                   <li><span style={{ color: 'rgba(255,255,255,.5)', fontSize: '14px' }}>Goraya Road, Jandiala Manjki</span></li>
                 </ul>
@@ -81,7 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Call Us
           </a>
         </div>
-        </ConditionalPublicUI>
       </body>
     </html>
   );

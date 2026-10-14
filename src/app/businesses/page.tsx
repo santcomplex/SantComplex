@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { db } from '@/lib/db';
-export const dynamic = 'force-dynamic';
+import { getBusinesses } from '@/lib/data';
 import Link from 'next/link';
 import BusinessList from './BusinessList';
 
@@ -10,33 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default async function BusinessesPage() {
-  let businesses: {
-    id: string; name: string; category: string; floor: string;
-    unit?: string | null; logoUrl?: string | null; description?: string | null; contactInfo?: string | null;
-  }[] = [];
-  let categories: string[] = [];
-
-  try {
-    const rawBusinesses = await db.orm.public.Business
-      .where({ isHidden: false })
-      .orderBy((b) => b.name.asc())
-      .all();
-    
-    businesses = rawBusinesses.map((b) => ({
-      id: b.id,
-      name: b.name,
-      category: b.category,
-      floor: b.floor,
-      unit: b.unit,
-      logoUrl: b.logoUrl,
-      description: b.description,
-      contactInfo: b.contactInfo
-    }));
-
-    categories = Array.from(new Set(businesses.map(b => b.category)));
-  } catch {
-    businesses = [];
-  }
+  const businesses = await getBusinesses();
+  const categories = Array.from(new Set(businesses.map(b => b.category)));
 
   return (
     <>

@@ -12,7 +12,6 @@ Sant Complex is home to a vibrant mix of established businesses and quality comm
 
 - **Established Businesses** — A curated directory of the shops and services operating within the complex.
 - **Available Spaces for Rent** — Commercial units of varying sizes, ideal for retail, offices, and services.
-- **Gallery** — Photos of the complex, businesses, and facilities.
 - **Easy Contact** — Reach us by phone, WhatsApp, or email.
 
 ---
@@ -35,7 +34,6 @@ Explore everything Sant Complex has to offer at **[santcomplex.com](https://sant
 |---|---|
 | [/businesses](https://santcomplex.com/businesses) | Browse businesses in the complex |
 | [/spaces](https://santcomplex.com/spaces) | View available spaces for rent |
-| [/gallery](https://santcomplex.com/gallery) | Photos of the complex |
 | [/about](https://santcomplex.com/about) | Learn about Sant Complex |
 | [/location](https://santcomplex.com/location) | Get directions |
 | [/contact](https://santcomplex.com/contact) | Get in touch |

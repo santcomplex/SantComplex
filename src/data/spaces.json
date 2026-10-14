@@ -1,0 +1,26 @@
+[
+  {
+    "id": "35d3f4fc-1f0f-4fdd-b00f-0a73088516f2",
+    "unitNumber": "F-3",
+    "floor": "First",
+    "area": "4000",
+    "monthlyRent": 55000,
+    "status": "AVAILABLE",
+    "basicFacilities": "Entrance located inside the complex, shared parking facility with other tenants, generator facility available on rental basis, electricity connection with electricity bills payable by the tenant, and water supply provided.",
+    "photoUrl": "/uploads/1791035248559-plr0uf7a72.png",
+    "createdAt": "2026-10-01T18:51:02.021Z",
+    "updatedAt": "2026-10-07T18:26:17.581Z"
+  },
+  {
+    "id": "20d53677-4f03-4f91-8eb7-9a6624cd29ac",
+    "unitNumber": "G-15",
+    "floor": "Ground",
+    "area": "2350",
+    "monthlyRent": 60000,
+    "status": "AVAILABLE",
+    "basicFacilities": "Main road-facing commercial space, generator facility available on rental basis, electricity connection with electricity bills payable by the tenant, water supply provided, and dedicated parking facility.",
+    "photoUrl": "/uploads/1791035274438-qkmh35qru7.png",
+    "createdAt": "2026-10-01T18:50:17.213Z",
+    "updatedAt": "2026-10-07T18:26:36.059Z"
+  }
+]

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-export const dynamic = 'force-dynamic';
-import { db } from '@/lib/db';
+import { getSpaces } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Available Spaces',
@@ -9,20 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SpacesPage() {
-  let spaces: {
-    id: string; unitNumber: string; floor: string; area?: string | null;
-    monthlyRent?: number | null; status: string; basicFacilities?: string | null;
-    photoUrl?: string | null;
-  }[] = [];
-
-  try {
-    spaces = await db.orm.public.Space
-      .where({ status: 'AVAILABLE' })
-      .orderBy([(s) => s.floor.asc(), (s) => s.unitNumber.asc()])
-      .all() as typeof spaces;
-  } catch {
-    spaces = [];
-  }
+  const spaces = await getSpaces();
 
   return (
     <>

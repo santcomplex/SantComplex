@@ -3,6 +3,8 @@ import { getBusinesses } from '@/lib/data';
 import Link from 'next/link';
 import BusinessList from './BusinessList';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Business Directory',
   description: 'Explore the diverse range of retail, service, and professional businesses operating at Sant Complex.',

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSpaces } from '@/lib/data';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Available Spaces',
   description: 'Browse available commercial shops and office spaces for rent at Sant Complex, Goraya Road.',

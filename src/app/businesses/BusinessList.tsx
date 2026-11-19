@@ -63,6 +63,8 @@ export default function BusinessList({ businesses, categories }: { businesses: B
                   <Image
                     src={b.logoUrl}
                     alt={`${b.name} logo`}
+                    width={400}
+                    height={300}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>

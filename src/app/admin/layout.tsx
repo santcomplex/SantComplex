@@ -1,0 +1,16 @@
+import AdminSidebar from './AdminSidebar';
+
+export const metadata = {
+  title: 'Admin Portal | Sant Complex',
+};
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="admin-wrap">
+      <AdminSidebar />
+      <main className="admin-main">
+        {children}
+      </main>
+    </div>
+  );
+}

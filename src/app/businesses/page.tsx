@@ -23,6 +23,9 @@ export default async function BusinessesPage() {
           <p style={{ margin: '12px auto 0' }}>
             Discover the established businesses that make Sant Complex a thriving commercial hub.
           </p>
+          <p className="directory-hours-note">
+            Complex hours: Monday-Saturday, 9:00 am-7:00 pm. Individual businesses and facilities may keep different hours.
+          </p>
         </div>
       </div>
 

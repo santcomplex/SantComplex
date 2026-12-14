@@ -1,6 +1,7 @@
 'use client';
 import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { PRIMARY_WHATSAPP, SITE_CONTACTS, SITE_EMAIL, SITE_HOURS } from '@/lib/site-info';
 
 function ContactForm() {
   const searchParams = useSearchParams();
@@ -26,21 +27,22 @@ function ContactForm() {
       
       <div className="form-row">
         <div className="form-group">
-          <label className="form-label">Full Name *</label>
-          <input name="name" required className="form-input" placeholder="Enter your full name" />
+          <label className="form-label" htmlFor="enquiry-name">Full Name *</label>
+          <input id="enquiry-name" name="name" required className="form-input" placeholder="Enter your full name" />
         </div>
         <div className="form-group">
-          <label className="form-label">Phone Number *</label>
-          <input name="phone" required className="form-input" placeholder="+91 XXXXX XXXXX" />
+          <label className="form-label" htmlFor="enquiry-phone">Phone Number *</label>
+          <input id="enquiry-phone" name="phone" required className="form-input" placeholder="+91 XXXXX XXXXX" />
         </div>
       </div>
       <div className="form-group">
-        <label className="form-label">Email Address</label>
-        <input name="email" type="email" className="form-input" placeholder="Enter your email address" />
+        <label className="form-label" htmlFor="enquiry-email">Email Address</label>
+        <input id="enquiry-email" name="email" type="email" className="form-input" placeholder="Enter your email address" />
       </div>
       <div className="form-group">
-        <label className="form-label">Message *</label>
+        <label className="form-label" htmlFor="enquiry-message">Message *</label>
         <textarea 
+          id="enquiry-message"
           name="message" 
           required 
           className="form-textarea" 
@@ -65,6 +67,9 @@ export default function ContactPage() {
           <p style={{ margin: '12px auto 0' }}>
             We welcome your enquiries regarding commercial spaces and property management.
           </p>
+          <p className="contact-hours-note">
+            Complex hours: {SITE_HOURS}. Individual businesses and facilities may keep different hours.
+          </p>
         </div>
       </div>
 
@@ -73,15 +78,17 @@ export default function ContactPage() {
           <div className="contact-card">
             <h3>Contact Information</h3>
             
-            <div className="contact-row">
-              <div className="contact-icon">
-                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            {SITE_CONTACTS.map((contact, index) => (
+              <div className="contact-row" key={contact.tel}>
+                <div className="contact-icon">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </div>
+                <div>
+                  <div className="contact-label">{index === 0 ? 'Leasing contact' : 'Additional contact'}</div>
+                  <div className="contact-value"><a href={`tel:${contact.tel}`}>{contact.phone}</a></div>
+                </div>
               </div>
-              <div>
-                <div className="contact-label">Phone</div>
-                <div className="contact-value"><a href="tel:+919814064001">+91 98140-64001</a></div>
-              </div>
-            </div>
+            ))}
             
             <div className="contact-row">
               <div className="contact-icon">
@@ -89,7 +96,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="contact-label">WhatsApp</div>
-                <div className="contact-value"><a href="https://wa.me/919814064001" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+                <div className="contact-value"><a href={`https://wa.me/${PRIMARY_WHATSAPP.replace('+', '')}`} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
               </div>
             </div>
             
@@ -99,7 +106,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="contact-label">Email</div>
-                <div className="contact-value"><a href="mailto:santstore@gmail.com">santstore@gmail.com</a></div>
+                <div className="contact-value"><a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a></div>
               </div>
             </div>
             
@@ -114,9 +121,10 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+            <p className="contact-person">Leasing enquiries: Sarabdeep Singh Bilkhu</p>
           </div>
 
-          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '40px', boxShadow: 'var(--shadow-sm)' }}>
+          <div className="contact-form-card">
             <h2 style={{ marginBottom: '24px', fontFamily: "'Playfair Display', serif" }}>Submit an Enquiry</h2>
             <Suspense fallback={<p>Loading form...</p>}>
               <ContactForm />

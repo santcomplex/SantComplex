@@ -22,7 +22,9 @@ Sant Complex is home to a vibrant mix of established businesses and quality comm
 
 📞 [+91 98140-64001](tel:+919814064001)
 💬 [WhatsApp](https://wa.me/919814064001)
-📧 [santstore@gmail.com](mailto:santstore@gmail.com)
+📧 [support@santcomplex.com](mailto:support@santcomplex.com)
+
+**Complex hours:** Monday-Saturday, 9:00 am-7:00 pm. Individual businesses and facilities may keep different hours.
 
 ---
 

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getStats } from '@/lib/data';
+import { getSpaces, getStats } from '@/lib/data';
+import SpaceCard from '@/components/SpaceCard';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const stats = await getStats();
+  const [stats, spaces] = await Promise.all([getStats(), getSpaces()]);
 
   return (
     <>
@@ -52,7 +53,7 @@ export default async function HomePage() {
             </div>
             <div className="strip-stat">
               <div className="strip-stat-value">Prime</div>
-              <div className="strip-stat-label">Main Road Location</div>
+              <div className="strip-stat-label">Goraya Road Location</div>
             </div>
           </div>
         </div>
@@ -83,20 +84,20 @@ export default async function HomePage() {
             <div className="feature-item">
               <p className="feature-item-num">03</p>
               <div className="feature-accent-bar" style={{ background: 'var(--gold)' }}></div>
-              <h3>Dedicated Parking</h3>
-              <p>Ample, dedicated parking for business owners and their customers — a critical advantage in a busy commercial area.</p>
+              <h3>Shared Parking</h3>
+              <p>Shared parking is available for tenants and visitors.</p>
             </div>
             <div className="feature-item">
               <p className="feature-item-num">04</p>
               <div className="feature-accent-bar" style={{ background: 'var(--orange)' }}></div>
               <h3>Secure Premises</h3>
-              <p>A well-maintained, secure environment giving you and your customers peace of mind at all times.</p>
+              <p>Security is available at the complex for tenants and visitors.</p>
             </div>
             <div className="feature-item">
               <p className="feature-item-num">05</p>
               <div className="feature-accent-bar" style={{ background: 'var(--blue)' }}></div>
               <h3>Modern Facilities</h3>
-              <p>Reliable power supply, clean common areas, and well-maintained infrastructure for uninterrupted operations.</p>
+              <p>Water and security are available. Electricity is billed to tenants; generator use is available at additional rent.</p>
             </div>
             <div className="feature-item">
               <p className="feature-item-num">06</p>
@@ -105,6 +106,33 @@ export default async function HomePage() {
               <p>Ground and first floor units in various sizes — from compact retail shops to spacious commercial offices.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section section-sm">
+        <div className="container">
+          <div className="section-header">
+            <p className="section-eyebrow">Leasing</p>
+            <div className="accent-line"></div>
+            <h2>Spaces Currently Available</h2>
+            <p>See current unit photos, floor, area, and expected rent. Final rental terms can be discussed in person.</p>
+          </div>
+          {spaces.length > 0 ? (
+            <>
+              <div className="card-grid-3">
+                {spaces.map((space) => <SpaceCard key={space.id} space={space} />)}
+              </div>
+              <div className="home-spaces-link">
+                <Link href="/spaces" className="btn btn-outline">View all available spaces</Link>
+              </div>
+            </>
+          ) : (
+            <div className="empty-state">
+              <h3>No spaces currently listed</h3>
+              <p>Contact the leasing office to ask about upcoming availability.</p>
+              <Link href="/contact" className="btn btn-primary" style={{ marginTop: '20px' }}>Contact Leasing</Link>
+            </div>
+          )}
         </div>
       </section>
 

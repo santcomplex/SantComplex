@@ -9,50 +9,75 @@ type Business = {
 
 export default function BusinessList({ businesses, categories }: { businesses: Business[], categories: string[] }) {
   const [selectedCat, setSelectedCat] = useState<string>('All');
+  const [selectedFloor, setSelectedFloor] = useState<string>('All');
+  const [query, setQuery] = useState('');
+  const floors = Array.from(new Set(businesses.map((business) => business.floor))).sort();
+  const categoryOptions = Array.from(new Set(['All', ...categories]));
 
-  const filtered = selectedCat === 'All' 
-    ? businesses 
-    : businesses.filter(b => b.category === selectedCat);
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filtered = businesses.filter((business) => {
+    const matchesCategory = selectedCat === 'All' || business.category === selectedCat;
+    const matchesFloor = selectedFloor === 'All' || business.floor === selectedFloor;
+    const searchableText = [business.name, business.category, business.floor, business.unit]
+      .filter(Boolean)
+      .join(' ')
+      .toLocaleLowerCase();
+
+    return matchesCategory && matchesFloor && searchableText.includes(normalizedQuery);
+  });
 
   return (
     <>
       <div className="filter-bar">
-        <span style={{ fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--text-muted)' }}>
-          Categories:
-        </span>
-        <span 
-          className="badge" 
-          style={{ 
-            cursor: 'pointer', 
-            background: selectedCat === 'All' ? 'var(--blue)' : 'var(--surface)', 
-            color: selectedCat === 'All' ? '#fff' : 'var(--text-muted)', 
-            border: '1px solid var(--border)' 
-          }}
-          onClick={() => setSelectedCat('All')}
-        >
-          All
-        </span>
-        {categories.map((cat) => (
-          <span 
-            key={cat} 
-            className="badge" 
-            style={{ 
-              cursor: 'pointer', 
-              background: selectedCat === cat ? 'var(--blue)' : 'var(--surface)', 
-              color: selectedCat === cat ? '#fff' : 'var(--text-muted)', 
-              border: '1px solid var(--border)' 
-            }}
-            onClick={() => setSelectedCat(cat)}
-          >
-            {cat}
-          </span>
-        ))}
+        <div className="directory-controls">
+          <label className="form-group directory-search">
+            <span className="form-label">Search businesses</span>
+            <input
+              type="search"
+              className="form-input"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Name, category, or unit"
+            />
+          </label>
+          <label className="form-group directory-floor">
+            <span className="form-label">Floor</span>
+            <select
+              className="form-select"
+              value={selectedFloor}
+              onChange={(event) => setSelectedFloor(event.target.value)}
+            >
+              <option value="All">All floors</option>
+              {floors.map((floor) => <option key={floor} value={floor}>{floor}</option>)}
+            </select>
+          </label>
+        </div>
+        <fieldset className="directory-category-filter">
+          <legend className="form-label">Category</legend>
+          <div className="directory-category-buttons">
+            {categoryOptions.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`badge directory-category-button ${selectedCat === category ? 'selected' : ''}`}
+                aria-pressed={selectedCat === category}
+                onClick={() => setSelectedCat(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </fieldset>
       </div>
+
+      <p className="directory-result-count" aria-live="polite">
+        Showing {filtered.length} of {businesses.length} businesses
+      </p>
 
       {filtered.length === 0 ? (
         <div className="empty-state">
           <h3>No Businesses Found</h3>
-          <p>We couldn&apos;t find any businesses in this category.</p>
+          <p>Try changing your search or filters.</p>
         </div>
       ) : (
         <div className="card-grid-3">

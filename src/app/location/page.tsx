@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_COORDINATES, SITE_HOURS } from '@/lib/site-info';
 
 export const metadata: Metadata = {
   title: 'Location & Directions',
@@ -47,13 +48,13 @@ export default function LocationPage() {
 
               <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '24px', position: 'relative', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: 'var(--gold)' }}></div>
-                <h3 style={{ marginBottom: '12px', fontSize: '15px', textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--text-muted)' }}>Accessibility</h3>
+                <h3 style={{ marginBottom: '12px', fontSize: '15px', textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--text-muted)' }}>Visitor Information</h3>
                 <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '20px', fontSize: '15px' }}>
-                  Sant Complex is situated directly on the main Goraya Road, providing excellent road connectivity. 
-                  Ample on-site parking space is available for both tenants and visitors.
+                  Complex hours: {SITE_HOURS}. Individual businesses and facilities may keep different hours.
+                  Shared parking, water, and security are available. Electricity is billed to tenants; generator use is available at additional rent.
                 </p>
                 <a
-                  href="https://maps.google.com/?q=31.163278,75.617891"
+                  href={`https://maps.google.com/?q=${SITE_COORDINATES.latitude},${SITE_COORDINATES.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline"
@@ -66,7 +67,7 @@ export default function LocationPage() {
             <div>
               <div className="map-wrap">
                 <iframe
-                  src="https://maps.google.com/maps?q=31.163278,75.617891&z=17&output=embed"
+                  src={`https://maps.google.com/maps?q=${SITE_COORDINATES.latitude},${SITE_COORDINATES.longitude}&z=17&output=embed`}
                   width="100%"
                   height="600"
                   style={{ border: 0 }}

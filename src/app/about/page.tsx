@@ -35,7 +35,7 @@ export default function AboutPage() {
                 Spanning ground and first floors, the complex houses a meticulously curated selection of businesses — from retail stores and essential services to professional consulting offices. This diversity creates a natural ecosystem where businesses benefit from shared foot traffic and customers enjoy unparalleled convenience.
               </p>
               <p style={{ color: 'var(--text-muted)', fontSize: '17px' }}>
-                With dedicated parking facilities, secure premises, reliable infrastructure, and a prime main-road location, Sant Complex provides the foundational requirements for businesses to establish themselves and thrive in a competitive market.
+                Shared parking, security, and water are available at the complex. Tenants pay their electricity bills, and generator use is available at additional rent.
               </p>
             </div>
             <div>
@@ -48,7 +48,7 @@ export default function AboutPage() {
                     { label: 'Location', value: 'Goraya Road, Jandiala Manjki, Punjab' },
                     { label: 'Structure', value: 'Ground & First Floor Commercial Layout' },
                     { label: 'Tenant Mix', value: 'Retail, Personal Services, Professional Offices' },
-                    { label: 'Facilities', value: 'Dedicated parking, secure premises, reliable power' },
+                    { label: 'Facilities', value: 'Shared parking, water, and security available; generator at additional rent' },
                     { label: 'Access', value: 'Direct main-road frontage with high visibility' },
                   ].map((item) => (
                     <div key={item.label}>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBusinesses, createBusiness } from '@/lib/data';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +8,9 @@ export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
     const includeHidden = url.searchParams.get('all') === 'true';
+    if (includeHidden && !(await isAdminAuthenticated())) {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    }
     const businesses = await getBusinesses({ includeHidden });
     return NextResponse.json(businesses);
   } catch (error) {
@@ -16,6 +20,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+  }
+
   try {
     const data = await req.json();
     if (!data.name || !data.category || !data.floor) {

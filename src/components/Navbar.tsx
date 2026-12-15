@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
+import ClientLink from './ClientLink';
 import Image from 'next/image';
 
 export default function Navbar() {
@@ -25,13 +25,13 @@ export default function Navbar() {
       }}
     >
       <div className="container navbar-inner">
-        <Link href="/" className="logo-wrap" onClick={handleLinkClick}>
+        <ClientLink href="/" className="logo-wrap" onClick={handleLinkClick}>
           <Image src="/sant-complex-logo.jpg" alt="Sant Complex Logo" width={40} height={40} className="logo-img" />
           <div className="logo-text">
             <strong>Sant Complex</strong>
             <small>Goraya Road, Jandiala Manjki</small>
           </div>
-        </Link>
+        </ClientLink>
         
         {/* Mobile menu toggle button */}
         <button 
@@ -57,12 +57,12 @@ export default function Navbar() {
         </button>
 
         <ul id="primary-navigation" className={`nav-links ${isOpen ? 'open' : ''}`}>
-          <li><Link href="/businesses" onClick={handleLinkClick}>Businesses</Link></li>
-          <li><Link href="/spaces" onClick={handleLinkClick}>Available Spaces</Link></li>
-          <li><Link href="/about" onClick={handleLinkClick}>About</Link></li>
-          <li><Link href="/location" onClick={handleLinkClick}>Location</Link></li>
+          <li><ClientLink href="/businesses" onClick={handleLinkClick}>Businesses</ClientLink></li>
+          <li><ClientLink href="/spaces" onClick={handleLinkClick}>Available Spaces</ClientLink></li>
+          <li><ClientLink href="/about" onClick={handleLinkClick}>About</ClientLink></li>
+          <li><ClientLink href="/location" onClick={handleLinkClick}>Location</ClientLink></li>
           <li className="nav-cta">
-            <Link href="/contact" className="btn btn-primary btn-sm" onClick={handleLinkClick}>Contact Us</Link>
+            <ClientLink href="/contact" className="btn btn-primary btn-sm" onClick={handleLinkClick}>Contact Us</ClientLink>
           </li>
         </ul>
       </div>

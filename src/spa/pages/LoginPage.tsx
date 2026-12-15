@@ -1,12 +1,41 @@
 'use client';
 
-import { useActionState } from 'react';
-import { loginAdmin } from './actions';
+import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import ClientLink from '@/components/ClientLink';
 
 export default function LoginPage() {
-  const [state, formAction, pending] = useActionState(loginAdmin, null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: formData.get('username'),
+          password: formData.get('password'),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to sign in.');
+      }
+
+      window.history.pushState(null, '', '/admin');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Failed to sign in.');
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', padding: '40px 20px' }}>
@@ -17,10 +46,10 @@ export default function LoginPage() {
           <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginTop: '8px' }}>Sign in to manage businesses and spaces</p>
         </div>
 
-        <form action={formAction}>
-          {state?.error && (
+        <form onSubmit={handleSubmit}>
+          {error && (
             <div className="alert alert-error" style={{ marginBottom: '24px' }}>
-              {state.error}
+              {error}
             </div>
           )}
           
@@ -59,9 +88,9 @@ export default function LoginPage() {
         </form>
 
         <div style={{ textAlign: 'center', marginTop: '24px' }}>
-          <Link href="/" style={{ color: 'var(--text-muted)', fontSize: '14px', textDecoration: 'none' }}>
+          <ClientLink href="/" style={{ color: 'var(--text-muted)', fontSize: '14px', textDecoration: 'none' }}>
             ← Back to Website
-          </Link>
+          </ClientLink>
         </div>
       </div>
     </div>

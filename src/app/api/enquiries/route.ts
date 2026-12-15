@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getEnquiries, createEnquiry } from '@/lib/data';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
 
 const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT || 'https://formspree.io/f/xrpqkwzl';
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+  }
+
   try {
     const enquiries = await getEnquiries();
     return NextResponse.json(enquiries);

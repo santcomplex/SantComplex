@@ -1,9 +1,4 @@
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'About Sant Complex',
-  description: 'Learn about Sant Complex — a premier commercial hub on Goraya Road, Jandiala Manjki.',
-};
+'use client';
 
 export default function AboutPage() {
   return (

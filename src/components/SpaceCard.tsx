@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import ClientLink from './ClientLink';
 import type { Space } from '@/lib/data';
 
 export default function SpaceCard({ space }: { space: Space }) {
@@ -54,9 +54,9 @@ export default function SpaceCard({ space }: { space: Space }) {
         )}
       </div>
       <div className="card-footer space-card-footer">
-        <Link href={`/contact?space=${encodeURIComponent(space.unitNumber)}`} className="btn btn-primary btn-sm">
+        <ClientLink href={`/contact?space=${encodeURIComponent(space.unitNumber)}`} className="btn btn-primary btn-sm">
           Enquire about this unit
-        </Link>
+        </ClientLink>
       </div>
     </article>
   );

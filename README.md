@@ -42,4 +42,10 @@ Explore everything Sant Complex has to offer at **[santcomplex.com](https://sant
 
 ---
 
+## App Architecture
+
+The website uses a client-rendered single-page application. Internal navigation updates browser history without reloading the document, while public and admin data is loaded through the existing API routes. Direct visits to a URL still load the app shell; page content is rendered in the browser, so search engines do not receive the former server-rendered page content.
+
+---
+
 *© Sant Complex, Jandiala Manjki. Built for the community.*

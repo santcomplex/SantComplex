@@ -1,12 +1,42 @@
-import Link from 'next/link';
+'use client';
+
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { getSpaces, getStats } from '@/lib/data';
+import ClientLink from '@/components/ClientLink';
 import SpaceCard from '@/components/SpaceCard';
+import { fetchJson } from '@/spa/api';
+import type { Space } from '@/lib/data';
 
-export const dynamic = 'force-dynamic';
+type Stats = { businesses: number; availableSpaces: number };
 
-export default async function HomePage() {
-  const [stats, spaces] = await Promise.all([getStats(), getSpaces()]);
+export default function HomePage() {
+  const [stats, setStats] = useState<Stats>({ businesses: 0, availableSpaces: 0 });
+  const [spaces, setSpaces] = useState<Space[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetchJson<Stats>('/api/stats'),
+      fetchJson<Space[]>('/api/spaces'),
+    ])
+      .then(([nextStats, nextSpaces]) => {
+        if (!active) return;
+        setStats(nextStats);
+        setSpaces(nextSpaces);
+      })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Failed to load home page data.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -25,39 +55,39 @@ export default async function HomePage() {
               professional sectors.
             </p>
             <div className="hero-actions">
-              <Link href="/businesses" className="btn btn-primary btn-lg">View Businesses</Link>
-              <Link href="/spaces" className="btn btn-outline-white btn-lg">Spaces Available</Link>
+              <ClientLink href="/businesses" className="btn btn-primary btn-lg">View Businesses</ClientLink>
+              <ClientLink href="/spaces" className="btn btn-outline-white btn-lg">Spaces Available</ClientLink>
             </div>
           </div>
           <div className="hero-logo-side">
             <Image src="/sant-complex-logo.jpg" alt="Sant Complex" width={360} height={360} priority style={{ borderRadius: '16px', boxShadow: 'var(--shadow-lg)' }} />
           </div>
         </div>
-      </section>
 
-      {/* Stats strip */}
-      <div className="hero-strip">
-        <div className="container">
-          <div className="hero-strip-inner">
-            <div className="strip-stat">
-              <div className="strip-stat-value">{stats.businesses}+</div>
-              <div className="strip-stat-label">Active Businesses</div>
-            </div>
-            <div className="strip-stat">
-              <div className="strip-stat-value">{stats.availableSpaces}</div>
-              <div className="strip-stat-label">Spaces Available</div>
-            </div>
-            <div className="strip-stat">
-              <div className="strip-stat-value">G+1</div>
-              <div className="strip-stat-label">Floors</div>
-            </div>
-            <div className="strip-stat">
-              <div className="strip-stat-value">Prime</div>
-              <div className="strip-stat-label">Goraya Road Location</div>
+        {/* Stats strip */}
+        <div className="hero-strip">
+          <div className="container">
+            <div className="hero-strip-inner">
+              <div className="strip-stat">
+                <div className="strip-stat-value">{stats.businesses}+</div>
+                <div className="strip-stat-label">Active Businesses</div>
+              </div>
+              <div className="strip-stat">
+                <div className="strip-stat-value">{stats.availableSpaces}</div>
+                <div className="strip-stat-label">Spaces Available</div>
+              </div>
+              <div className="strip-stat">
+                <div className="strip-stat-value">G+1</div>
+                <div className="strip-stat-label">Floors</div>
+              </div>
+              <div className="strip-stat">
+                <div className="strip-stat-value">Prime</div>
+                <div className="strip-stat-label">Goraya Road Location</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Why Sant Complex */}
       <section className="section">
@@ -117,20 +147,24 @@ export default async function HomePage() {
             <h2>Spaces Currently Available</h2>
             <p>See current unit photos, floor, area, and expected rent. Final rental terms can be discussed in person.</p>
           </div>
-          {spaces.length > 0 ? (
+          {error ? (
+            <div className="alert alert-error" role="alert">{error}</div>
+          ) : loading ? (
+            <p aria-live="polite">Loading spaces…</p>
+          ) : spaces.length > 0 ? (
             <>
               <div className="card-grid-3">
                 {spaces.map((space) => <SpaceCard key={space.id} space={space} />)}
               </div>
               <div className="home-spaces-link">
-                <Link href="/spaces" className="btn btn-outline">View all available spaces</Link>
+                <ClientLink href="/spaces" className="btn btn-outline">View all available spaces</ClientLink>
               </div>
             </>
           ) : (
             <div className="empty-state">
               <h3>No spaces currently listed</h3>
               <p>Contact the leasing office to ask about upcoming availability.</p>
-              <Link href="/contact" className="btn btn-primary" style={{ marginTop: '20px' }}>Contact Leasing</Link>
+              <ClientLink href="/contact" className="btn btn-primary" style={{ marginTop: '20px' }}>Contact Leasing</ClientLink>
             </div>
           )}
         </div>
@@ -142,8 +176,8 @@ export default async function HomePage() {
           <h2>Interested in a Space at Sant Complex?</h2>
           <p>Contact us today to enquire about available units or to learn more about our commercial community.</p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/spaces" className="btn btn-primary btn-lg">View Available Spaces</Link>
-            <Link href="/contact" className="btn btn-outline-white btn-lg">Get in Touch</Link>
+            <ClientLink href="/spaces" className="btn btn-primary btn-lg">View Available Spaces</ClientLink>
+            <ClientLink href="/contact" className="btn btn-outline-white btn-lg">Get in Touch</ClientLink>
           </div>
         </div>
       </section>

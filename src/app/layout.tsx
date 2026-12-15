@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Link from 'next/link';
 import Image from 'next/image';
+import ClientLink from '@/components/ClientLink';
 import Navbar from '@/components/Navbar';
 import { ConditionalPublicUI } from '@/components/ConditionalPublicUI';
 import { PRIMARY_WHATSAPP, SITE_ADDRESS, SITE_CONTACTS, SITE_COORDINATES, SITE_EMAIL } from '@/lib/site-info';
@@ -92,16 +92,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div>
                   <h4>Navigation</h4>
                   <ul>
-                    <li><Link href="/businesses">Businesses</Link></li>
-                    <li><Link href="/spaces">Available Spaces</Link></li>
-                    <li><Link href="/about">About</Link></li>
+                    <li><ClientLink href="/businesses">Businesses</ClientLink></li>
+                    <li><ClientLink href="/spaces">Available Spaces</ClientLink></li>
+                    <li><ClientLink href="/about">About</ClientLink></li>
                   </ul>
                 </div>
                 <div>
                   <h4>Information</h4>
                   <ul>
-                    <li><Link href="/location">Location & Directions</Link></li>
-                    <li><Link href="/contact">Contact Us</Link></li>
+                    <li><ClientLink href="/location">Location & Directions</ClientLink></li>
+                    <li><ClientLink href="/contact">Contact Us</ClientLink></li>
                   </ul>
                 </div>
                 <div>

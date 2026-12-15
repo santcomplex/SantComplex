@@ -1,10 +1,6 @@
-import type { Metadata } from 'next';
-import { SITE_COORDINATES, SITE_HOURS } from '@/lib/site-info';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'Location & Directions',
-  description: 'Find Sant Complex on Goraya Road, Jandiala Manjki. Get directions and nearby landmarks.',
-};
+import { SITE_COORDINATES, SITE_HOURS } from '@/lib/site-info';
 
 export default function LocationPage() {
   return (

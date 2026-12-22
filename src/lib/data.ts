@@ -70,6 +70,8 @@ async function readFallbackJson<T>(filePath: string, fallback: T): Promise<T> {
 }
 
 async function writeFallbackJson<T>(filePath: string, data: T): Promise<void> {
+  if (process.env.VERCEL) return;
+
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
@@ -174,6 +176,7 @@ export async function createBusiness(data: {
     await db.collection('businesses').insertOne({ ...newBusiness });
   } catch (err) {
     console.error('Failed to create business in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Business[]>(BUSINESSES_FILE, []);
@@ -191,12 +194,16 @@ export async function updateBusiness(id: string, data: Partial<Business>): Promi
 
   try {
     const db = await getDb();
-    await db.collection('businesses').updateOne(
+    const result = await db.collection('businesses').updateOne(
       buildIdFilter(id),
       { $set: updateData }
     );
+    if (process.env.VERCEL) {
+      return result.matchedCount > 0 ? getBusinessById(id) : null;
+    }
   } catch (err) {
     console.error('Failed to update business in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Business[]>(BUSINESSES_FILE, []);
@@ -216,6 +223,7 @@ export async function deleteBusiness(id: string): Promise<boolean> {
     await db.collection('businesses').deleteOne(buildIdFilter(id));
   } catch (err) {
     console.error('Failed to delete business in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Business[]>(BUSINESSES_FILE, []);
@@ -328,6 +336,7 @@ export async function createSpace(data: {
     await db.collection('spaces').insertOne({ ...newSpace });
   } catch (err) {
     console.error('Failed to create space in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Space[]>(SPACES_FILE, []);
@@ -350,12 +359,16 @@ export async function updateSpace(id: string, data: Partial<Space>): Promise<Spa
 
   try {
     const db = await getDb();
-    await db.collection('spaces').updateOne(
+    const result = await db.collection('spaces').updateOne(
       buildIdFilter(id),
       { $set: updateData }
     );
+    if (process.env.VERCEL) {
+      return result.matchedCount > 0 ? getSpaceById(id) : null;
+    }
   } catch (err) {
     console.error('Failed to update space in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Space[]>(SPACES_FILE, []);
@@ -375,6 +388,7 @@ export async function deleteSpace(id: string): Promise<boolean> {
     await db.collection('spaces').deleteOne(buildIdFilter(id));
   } catch (err) {
     console.error('Failed to delete space in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Space[]>(SPACES_FILE, []);
@@ -498,7 +512,8 @@ export async function createEnquiry(data: {
     const db = await getDb();
     await db.collection('enquiries').insertOne({ ...newEnquiry });
   } catch (error) {
-    console.error('Failed to save enquiry in MongoDB, writing to fallback:', error);
+    console.error('Failed to save enquiry in MongoDB:', error);
+    if (process.env.VERCEL) throw error;
   }
 
   const enquiries = await readFallbackJson<Enquiry[]>(ENQUIRIES_FILE, []);
@@ -517,6 +532,7 @@ export async function updateEnquiryStatus(id: string, status: 'NEW' | 'READ' | '
     );
   } catch (err) {
     console.error('Failed to update enquiry in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Enquiry[]>(ENQUIRIES_FILE, []);
@@ -535,6 +551,7 @@ export async function deleteEnquiry(id: string): Promise<boolean> {
     await db.collection('enquiries').deleteOne(buildIdFilter(id));
   } catch (err) {
     console.error('Failed to delete enquiry in MongoDB:', err);
+    if (process.env.VERCEL) throw err;
   }
 
   const list = await readFallbackJson<Enquiry[]>(ENQUIRIES_FILE, []);

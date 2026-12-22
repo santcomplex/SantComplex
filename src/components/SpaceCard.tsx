@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import ClientLink from './ClientLink';
 import type { Space } from '@/lib/data';
 
@@ -12,12 +11,9 @@ export default function SpaceCard({ space }: { space: Space }) {
     <article className="card">
       <div className="space-card-image">
         {space.photoUrl ? (
-          <Image
+          <img
             src={space.photoUrl}
             alt={`Photo of available commercial unit ${space.unitNumber}`}
-            fill
-            unoptimized
-            sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
             style={{ objectFit: 'cover' }}
           />
         ) : (

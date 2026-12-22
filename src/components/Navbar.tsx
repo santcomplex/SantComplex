@@ -1,8 +1,5 @@
-'use client';
-
 import { useRef, useState } from 'react';
 import ClientLink from './ClientLink';
-import Image from 'next/image';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,7 +23,7 @@ export default function Navbar() {
     >
       <div className="container navbar-inner">
         <ClientLink href="/" className="logo-wrap" onClick={handleLinkClick}>
-          <Image src="/sant-complex-logo.jpg" alt="Sant Complex Logo" width={40} height={40} className="logo-img" />
+          <img src="/sant-complex-logo.jpg" alt="Sant Complex Logo" width={40} height={40} className="logo-img" />
           <div className="logo-text">
             <strong>Sant Complex</strong>
             <small>Goraya Road, Jandiala Manjki</small>

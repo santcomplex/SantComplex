@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.next
 /.pnp
 .pnp.*
 .yarn/*
@@ -13,12 +14,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
 # production
 /build
+/dist
 
 # misc
 .DS_Store
@@ -38,7 +36,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 AGENTS.md
 CLAUDE.md

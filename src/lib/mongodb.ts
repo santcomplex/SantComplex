@@ -1,11 +1,6 @@
 import { MongoClient, Db } from 'mongodb';
 
-const uri = process.env.MONGODB_URI || '';
 const defaultDb = process.env.MONGODB_DB || 'santcomplex';
-
-if (!uri) {
-  throw new Error('Please define the MONGODB_URI environment variable in .env');
-}
 
 const options = {
   maxPoolSize: 10,
@@ -24,6 +19,11 @@ declare global {
 const RETRY_COOLDOWN_MS = 30000; // 30-second cooldown before retrying after a connection failure
 
 export async function getDb(name?: string): Promise<Db> {
+  const uri = process.env.MONGODB_URI || '';
+  if (!uri) {
+    throw new Error('Please define the MONGODB_URI environment variable');
+  }
+
   const now = Date.now();
   const lastFailure = global._santMongoLastFailure || 0;
 

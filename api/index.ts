@@ -25,7 +25,7 @@ import {
   updateSpace,
   type Business,
   type Space,
-} from '../src/lib/data';
+} from '../src/lib/data.js';
 
 const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT || 'https://formspree.io/f/xrpqkwzl';
 

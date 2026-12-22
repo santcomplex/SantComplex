@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 import { ObjectId } from 'mongodb';
-import { getDb } from './mongodb';
+import { getDb } from './mongodb.js';
 
 function buildIdFilter(id: string) {
   if (ObjectId.isValid(id) && id.length === 24) {
